@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Zainab! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #ff8fc9;
+    --pink-deep: #ff5fa8;
+    --lavender: #c9a6ff;
+    --butter: #ffe17d;
+    --mint: #9ef0c9;
+    --cream: #fff7f0;
+    --ink: #3a2150;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Fredoka', sans-serif;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 50%, #ffb6e6 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:var(--ink);
+  }
+  h1,h2,h3{font-family:'Baloo 2', cursive;}
+
+  /* ---------- LOCK SCREEN ---------- */
+  #lock{
+    position:fixed; inset:0;
+    display:flex;
+    z-index:100;
+    background: linear-gradient(135deg, #ffd3ec, #d9c2ff);
+    transition: transform 0.9s cubic-bezier(.7,0,.2,1), opacity 0.9s ease;
+  }
+  #lock.unlocked{
+    transform: translateY(-100%);
+    opacity:0.4;
+    pointer-events:none;
+  }
+  .lock-side{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .lock-left{
+    background: radial-gradient(circle at 30% 30%, #ffe6f6, #ffb8e0);
+  }
+  .lock-left img{
+    width:80%;
+    max-width:380px;
+    border-radius:30px;
+    box-shadow: 0 20px 50px rgba(255,95,168,0.4);
+    border: 6px solid #fff;
+    transform: rotate(-4deg);
+    animation: float 3.5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform: rotate(-4deg) translateY(0px);}
+    50%{transform: rotate(-2deg) translateY(-18px);}
+  }
+  .lock-right{
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+    flex-direction:column;
+    gap:1.2rem;
+    text-align:center;
+    padding:2rem;
+  }
+  .lock-right h2{
+    font-size:2.1rem;
+    color:var(--ink);
+    text-shadow: 2px 2px 0 #fff;
+  }
+  .lock-right p{
+    font-size:1rem;
+    opacity:0.8;
+    max-width:320px;
+  }
+  #pw{
+    font-family:'Fredoka', sans-serif;
+    font-size:1.3rem;
+    padding:0.9rem 1.4rem;
+    border-radius:50px;
+    border:3px solid #fff;
+    outline:none;
+    width:280px;
+    text-align:center;
+    letter-spacing:3px;
+    background: rgba(255,255,255,0.6);
+    color:var(--ink);
+    transition: transform 0.15s ease;
+  }
+  #pw:focus{ border-color: var(--pink-deep); transform: scale(1.03); }
+  #unlockBtn{
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size:1.2rem;
+    padding:0.8rem 2.2rem;
+    border:none;
+    border-radius:50px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+    color:#fff;
+    cursor:pointer;
+    box-shadow: 0 8px 20px rgba(255,95,168,0.5);
+    transition: transform 0.2s ease;
+  }
+  #unlockBtn:hover{ transform: translateY(-3px) scale(1.05); }
+  #unlockBtn:active{ transform: scale(0.96); }
+  .shake{ animation: shake 0.4s; border-color: #ff3b3b !important; }
+  @keyframes shake{
+    0%,100%{transform: translateX(0);}
+    20%{transform: translateX(-10px);}
+    40%{transform: translateX(10px);}
+    60%{transform: translateX(-8px);}
+    80%{transform: translateX(8px);}
+  }
+  #hint{ font-size:0.85rem; opacity:0.6; margin-top:0.3rem; }
+
+  /* ---------- MAIN PAGE ---------- */
+  #main{ display:none; position:relative; padding-bottom:4rem; }
+  #main.show{ display:block; }
+
+  .blob{
+    position:absolute; border-radius:50%;
+    filter: blur(2px); opacity:0.5; z-index:0;
+  }
+
+  header.hero{
+    text-align:center;
+    padding: 6rem 1.5rem 3rem;
+    position:relative;
+    z-index:1;
+  }
+  .hero-eyebrow{
+    display:inline-block;
+    background: var(--butter);
+    padding:0.4rem 1.2rem;
+    border-radius:50px;
+    font-weight:600;
+    font-size:0.9rem;
+    box-shadow: 0 4px 0 #e0b94a;
+    margin-bottom:1.5rem;
+    transform: rotate(-3deg);
+  }
+  .hero h1{
+    font-size: clamp(2.8rem, 9vw, 6rem);
+    font-weight:800;
+    color:#fff;
+    text-shadow: 4px 4px 0 var(--pink-deep), 8px 8px 0 rgba(58,33,80,0.15);
+    line-height:1.1;
+  }
+  .hero h1 span{
+    display:block;
+    font-size:0.5em;
+    color: var(--ink);
+    text-shadow: 3px 3px 0 #fff;
+    margin-top:0.4rem;
+  }
+  .hero p.sub{
+    margin-top:1.5rem;
+    font-size:1.2rem;
+    max-width:480px;
+    margin-left:auto; margin-right:auto;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .balloons{
+    display:flex; justify-content:center; gap:1.2rem; margin-top:2.5rem; font-size:3rem;
+  }
+  .balloons span{ display:inline-block; animation: bob 2.4s ease-in-out infinite; }
+  .balloons span:nth-child(2){ animation-delay:0.3s; }
+  .balloons span:nth-child(3){ animation-delay:0.6s; }
+  .balloons span:nth-child(4){ animation-delay:0.9s; }
+  @keyframes bob{ 0%,100%{transform: translateY(0);} 50%{transform: translateY(-22px);} }
+
+  /* gift question */
+  .gift-box{
+    background: rgba(255,255,255,0.5);
+    border-radius: 24px;
+    padding: 2.5rem 1.5rem;
+    text-align:center;
+    position:relative;
+    min-height: 200px;
+  }
+  .gift-sub{ font-weight:500; margin-bottom:1.8rem; color:var(--ink); opacity:0.8; }
+  .gift-btns{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:1.5rem;
+    height:80px;
+  }
+  .gift-yes, .gift-no{
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size:1.15rem;
+    padding:0.8rem 2.2rem;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow: 0 6px 16px rgba(58,33,80,0.25);
+  }
+  .gift-yes{
+    background: linear-gradient(135deg, var(--mint), #5fe0a8);
+    color: var(--ink);
+    transition: transform 0.2s ease;
+  }
+  .gift-yes:hover{ transform: scale(1.08); }
+  .gift-no{
+    background: #fff;
+    color: var(--ink);
+    position:relative;
+    transition: left 0.15s ease, top 0.15s ease;
+  }
+  .gift-no.runaway{ position:absolute; }
+
+  /* gift reveal overlay */
+  #giftOverlay{
+    position:fixed; inset:0; z-index:200;
+    display:none;
+    align-items:center; justify-content:center;
+    background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+    padding:1.5rem;
+  }
+  #giftOverlay.show{ display:flex; }
+  .gift-card{
+    background:#fff;
+    border-radius: 28px;
+    padding: 3rem 2rem;
+    max-width: 480px;
+    text-align:center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn{
+    0%{ transform: scale(0.6); opacity:0; }
+    100%{ transform: scale(1); opacity:1; }
+  }
+  .gift-card h2{
+    font-size: 2rem;
+    color: var(--pink-deep);
+    margin-bottom: 1.2rem;
+  }
+  .gift-card p{
+    font-size: 1.1rem;
+    line-height:1.7;
+    color: var(--ink);
+    margin-bottom:1rem;
+  }
+  .gift-card .close-gift{
+    margin-top:1.2rem;
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size:1rem;
+    padding:0.7rem 1.8rem;
+    border:none;
+    border-radius:50px;
+    background: var(--butter);
+    color: var(--ink);
+    cursor:pointer;
+  }
+
+  section{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    position:relative; z-index:1;
+  }
+
+  .card-title{
+    text-align:center;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color:#fff;
+    text-shadow: 3px 3px 0 var(--pink-deep);
+    margin-bottom: 2rem;
+  }
+
+  /* gallery */
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:1.5rem;
+  }
+  .gallery figure{
+    background:#fff;
+    padding:0.8rem 0.8rem 1.4rem;
+    border-radius:18px;
+    box-shadow: 0 12px 25px rgba(58,33,80,0.18);
+    transform: rotate(var(--r,-2deg));
+    transition: transform 0.3s ease;
+  }
+  .gallery figure:nth-child(2n){ --r: 2deg; }
+  .gallery figure:nth-child(3n){ --r: -1deg; }
+  .gallery figure:hover{ transform: rotate(0deg) scale(1.04); }
+  .gallery img{
+    width:100%; height:220px; object-fit:cover; border-radius:12px;
+    display:block; background: linear-gradient(135deg,#ffd3ec,#d9c2ff);
+  }
+  .gallery figcaption{
+    text-align:center; margin-top:0.6rem; font-weight:600; color:var(--ink);
+  }
+
+  /* letter */
+  .letter{
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 16px 40px rgba(58,33,80,0.2);
+    font-size: 1.15rem;
+    line-height:1.8;
+    color: var(--ink);
+    position:relative;
+  }
+  .letter::before{
+    content:"💌";
+    position:absolute; top:-22px; left:50%; transform:translateX(-50%);
+    font-size:2.5rem;
+    background:#fff; border-radius:50%; padding:0.3rem;
+  }
+  .letter .signature{
+    text-align:right; margin-top:1.5rem; font-family:'Baloo 2', cursive; font-size:1.4rem; color: var(--pink-deep);
+  }
+  .reveal{ opacity:0; transform: translateY(40px); transition: all 0.8s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  footer{
+    text-align:center;
+    padding: 3rem 1rem 1rem;
+    color:#fff;
+    font-weight:600;
+    text-shadow: 2px 2px 0 rgba(255,95,168,0.6);
+  }
+
+  /* confetti canvas */
+  #confetti-canvas{
+    position:fixed; inset:0; pointer-events:none; z-index:50;
+  }
+
+  @media (max-width: 720px){
+    #lock{ flex-direction:column; }
+    .lock-side{ flex:none; }
+    .lock-left{ flex:0 0 40%; padding:1.5rem 0; }
+    .lock-right{ flex:1; padding:1.5rem; }
+    .lock-left img{ width:55%; max-width:200px; }
+    #pw{ width:85%; max-width:260px; font-size:1.1rem; }
+    .hero{ padding:4rem 1.2rem 2rem; }
+    .balloons{ font-size:2.1rem; gap:0.8rem; }
+    .letter{ padding:1.8rem 1.4rem; font-size:1rem; }
+  }
+
+  @media (max-width: 380px){
+    .lock-right h2{ font-size:1.6rem; }
+    #pw{ font-size:1rem; padding:0.7rem 1rem; }
+    #unlockBtn{ font-size:1rem; padding:0.7rem 1.6rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOCK SCREEN ===================== -->
+<div id="lock">
+  <div class="lock-side lock-left">
+    <!-- 👉 Replace this src with your own cute gif or photo of Zainab -->
+    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGd2cWpmeXNraHNmcTM2NGdraGRnN3lvMnNyanM1YTJhYWxlYXl0NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CaUKBleO61fbVaJVtu/giphy.gif" alt="cute gif" id="lockImg">
+  </div>
+  <div class="lock-side lock-right">
+    <h2>A surprise is waiting 🔒</h2>
+    <p>Enter the secret code to unlock Zainab's birthday page...</p>
+    <input type="text" id="pw" placeholder="••••••" autocomplete="off">
+    <button id="unlockBtn">Unlock 🎀</button>
+    <div id="hint">hint: it's a special date 💕</div>
+  </div>
+</div>
+
+<!-- ===================== MAIN PAGE ===================== -->
+<canvas id="confetti-canvas"></canvas>
+<div id="main">
+
+  <div class="blob" style="width:300px;height:300px;background:var(--butter);top:5%;left:-100px;"></div>
+  <div class="blob" style="width:220px;height:220px;background:var(--mint);top:30%;right:-80px;"></div>
+  <div class="blob" style="width:260px;height:260px;background:var(--lavender);bottom:10%;left:5%;"></div>
+
+  <header class="hero">
+    <div class="hero-eyebrow">✨ June 30th ✨</div>
+    <h1>Happy Birthday <span>Zainab!</span></h1>
+    <p class="sub">Today the world got a little more colorful, sparkly, and chaotic — because that's just what you do best. 🎉</p>
+    <div class="balloons">
+      <span>🎈</span><span>🎂</span><span>🎈</span><span>🎁</span>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="card-title">Do you want to see your gift? 🎁</h2>
+    <div class="gift-box">
+      <p class="gift-sub">there's only one right answer here...</p>
+      <div class="gift-btns" id="giftBtns">
+        <button id="yesBtn" class="gift-yes" onclick="openGift()">Yes 💖</button>
+        <button id="noBtn" class="gift-no">No</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="card-title">A little letter for you 💌</h2>
+    <div class="letter reveal">
+      <p>Zainab, happy birthday to the person who makes ordinary days feel like an event. Knowing you has meant a lot; every silly conversation, every bit of advice and laughter has added up to something I genuinely value.</p>
+      <br>
+      <p>I hope this year brings you everything you've been quietly hoping for, and a few things you haven't even thought to wish for yet. You deserve a year as bright and warm as the energy you bring to everyone around you.</p>
+      <div class="signature">with love, always 🤍</div>
+    </div>
+  </section>
+
+  <footer>made with love (and way too much CSS) for Zainab 🎀</footer>
+</div>
+
+<div id="giftOverlay">
+  <div class="gift-card">
+    <h2>welcome, Zainab 🎁</h2>
+    <p>You selected: <strong>a coffee date with me after summer vacation.</strong></p>
+    <p>And yes you owe me one heavy treat for putting up with you all this time. No backing out now, it's official. 😌☕</p>
+    <button class="close-gift" onclick="closeGift()">aww, okay 🤍</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+  const CORRECT_PASSWORDS = ["30062006", "30-6-2006", "3062006", "30/6/2006"];
+  const pwInput = document.getElementById('pw');
+  const unlockBtn = document.getElementById('unlockBtn');
+  const lock = document.getElementById('lock');
+  const main = document.getElementById('main');
+
+  function normalize(str){
+    return str.trim().toLowerCase().replace(/\s+/g,'');
+  }
+
+  function tryUnlock(){
+    const val = normalize(pwInput.value);
+    const ok = CORRECT_PASSWORDS.some(p => normalize(p) === val);
+    if(ok){
+      lock.classList.add('unlocked');
+      main.classList.add('show');
+      document.body.style.overflowY = 'auto';
+      launchConfetti();
+      setTimeout(()=> lock.style.display='none', 1000);
+    } else {
+      pwInput.classList.add('shake');
+      setTimeout(()=> pwInput.classList.remove('shake'), 400);
+    }
+  }
+
+  unlockBtn.addEventListener('click', tryUnlock);
+  pwInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryUnlock(); });
+
+  function launchConfetti(){
+    if(typeof confetti !== 'function') return;
+    const duration = 2500;
+    const end = Date.now() + duration;
+    (function frame(){
+      confetti({ particleCount: 4, angle: 60, spread: 60, origin: { x: 0 }, colors:['#ff8fc9','#c9a6ff','#ffe17d','#9ef0c9'] });
+      confetti({ particleCount: 4, angle: 120, spread: 60, origin: { x: 1 }, colors:['#ff8fc9','#c9a6ff','#ffe17d','#9ef0c9'] });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+  }
+
+  // gift question: dodging No button
+  const noBtn = document.getElementById('noBtn');
+  const giftBtns = document.getElementById('giftBtns');
+
+  function moveNoButton(){
+    const containerRect = giftBtns.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = containerRect.width - btnRect.width;
+    const maxY = containerRect.height - btnRect.height;
+    const newX = Math.max(0, Math.random() * maxX);
+    const newY = Math.max(0, Math.random() * maxY);
+    noBtn.classList.add('runaway');
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+  }
+
+  noBtn.addEventListener('mouseenter', moveNoButton);
+  noBtn.addEventListener('touchstart', function(e){
+    e.preventDefault();
+    moveNoButton();
+  }, { passive: false });
+  // safety net: if somehow clicked, still dodge instead of doing nothing
+  noBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  // gift reveal overlay
+  function openGift(){
+    document.getElementById('giftOverlay').classList.add('show');
+    launchConfetti();
+  }
+  function closeGift(){
+    document.getElementById('giftOverlay').classList.remove('show');
+  }
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.2 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
