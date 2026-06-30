@@ -1,6 +1,6 @@
 🎀 Zainab's Birthday Website
 
-Vibe-coded a birthday website for my friend Zainab, password-locked entry, confetti, a letter, and a gift reveal where the "no" button runs away from you, made for fun with HTML/CSS/JS + AI help.
+Build a birthday website for my friend Zainab, password-locked entry, confetti, a letter, and a gift reveal where the "no" button runs away from you, made for fun with HTML/CSS/JS + AI help.
 
 Features
 
